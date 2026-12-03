@@ -1,6 +1,6 @@
 # Project 2 · Classifier visualization
 
-Use Matplotlib to show what fitted classifiers predict on the Iris dataset. The supplied `main.py` prepares the data, fits the models and calls the plotting functions. Complete the four required functions in `tasks.py`, then add an explained extension of your choice.
+This project uses Matplotlib to show what fitted classifiers predict on the Iris dataset. `main.py` prepares the data, fits the models and calls the four plotting functions and the saved-state replay in `tasks.py`.
 
 The four task links below open the original pages from the lecture. Iris is included with scikit-learn.
 
@@ -12,24 +12,27 @@ The four task links below open the original pages from the lecture. Iris is incl
 | Task #4 · Explain an extension | 27–29; page 26 gives another extension example |
 | Checks and submission | 30                                             |
 
-## Run the starter
+## Project files
 
-Open a terminal in `project2-visualization-student`, then run:
+| Path | Purpose |
+| --- | --- |
+| `main.py` | Load Iris, split and scale the data, fit the models, and save the figures and animation. |
+| `tasks.py` | Draw the 2D regions, species probabilities, 3D decision plane, 3D probes, and saved-state frames. |
+| `data/learning_states.npz` | Saved weights and biases for epochs 0–300. |
+| `data/learning_history.csv` | Training and validation accuracy at each saved epoch. |
+| `requirements.txt` | Python dependencies for running the project. |
+| `task-sources/` | Original lecture instructions for Tasks 1–4. |
+
+## Run the project
+
+From the directory containing `main.py` and `requirements.txt`, run:
 
 ```bash
 python -m pip install -r requirements.txt
-python main.py
-```
-
-The starter loads Iris through scikit-learn and runs the supplied model pipeline. It reports six unfinished plotting calls and produces no completed assignment figures yet. Task #1 calls each of its two plotting functions for two classifiers, so four required functions produce six calls.
-
-After implementing the required functions, run:
-
-```bash
 python main.py --completed
 ```
 
-This flag fails if a required plotting call still raises `NotImplementedError`. Inspect the generated figures yourself. Check the axes, colors and explanations against the figures after running it.
+A successful run prints `Unfinished plotting calls: 0` and writes six PNG files and `learning_replay.gif` to `outputs/`. To choose another directory, pass `--out PATH`. Iris is bundled with scikit-learn. Keep both course data files in `data/` beside `main.py` to generate the replay.
 
 ## Task #1
 
@@ -77,6 +80,14 @@ Include your extension output alongside the six core figures and identify your c
 For a saved-state replay, use the [saved weights and biases](data/learning_states.npz) and [accuracy history](data/learning_history.csv). Each of the 301 rows in the history records one epoch. At epoch `e`, `weights[e]` has shape `(2, 3)` and `biases[e]` has shape `(3,)`. The states take standardized petal measurements in the order `[petal length, petal width]`. Use the scaler fitted on the supplied training split.
 
 [Lecture · slides 27–29](task-sources/Task-4.pdf) · [Open tasks.py](tasks.py)
+
+## Results
+
+The 2D classifiers use the same 105 training flowers and 45 held-out validation flowers. Both correctly classify all 15 validation setosa flowers. Logistic regression scores **41/45 (91.1%)**, and random forest scores **43/45 (95.6%)**. The logistic regression plots show smooth probability transitions and straight separating lines. The forest plots show blocks and steps because the trees split on individual features. The two models both label the measured versicolor flower at petal length 5.0 cm and petal width 1.7 cm as virginica. The maps help locate this error near the overlap of the two species.
+
+The 3D figures show the fitted geometry for the 100 versicolor and virginica flowers. The translucent surface represents the points where the logistic regression score is zero and both species have probability 0.5. In the probability view, small grid points are synthetic probes and their color gives the fitted virginica probability. Circles and triangles show the measured flowers.
+
+Task 4 generates `outputs/learning_replay.gif`. Each frame uses one saved weight matrix and bias vector to predict species across the same petal measurement grid with the original training scaler. A cursor aligns the displayed epoch with the training and validation accuracy curves. The early frames show the regions moving quickly while the measured samples stay in place. By epoch 300, the saved model reaches 97.1% training accuracy and 91.1% validation accuracy.
 
 ## Report and submission
 
